@@ -1,0 +1,705 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Como Lucrar com IA na Prática — Guia de Execução. E-book para iniciantes com plano 90 dias, modelos de negócio e ferramentas explicadas." />
+  <title>Como Lucrar com IA na Prática — Guia de Execução</title>
+
+  <style>
+    :root{
+      --bg: #0b0f19;
+      --surface: rgba(255,255,255,.06);
+      --surface-2: rgba(255,255,255,.09);
+      --text: #eaf0ff;
+      --muted: rgba(234,240,255,.72);
+      --muted-2: rgba(234,240,255,.58);
+      --line: rgba(234,240,255,.14);
+
+      --brand: #7c5cff;
+      --brand-2: #22c55e;
+      --brand-3: #06b6d4;
+
+      --shadow: 0 18px 55px rgba(0,0,0,.55);
+      --radius: 18px;
+
+      --container: 1100px;
+      --font: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+    }
+
+    *{ box-sizing: border-box; }
+    html, body{ height: 100%; }
+    body{
+      margin:0;
+      font-family: var(--font);
+      background:
+        radial-gradient(1200px 700px at 20% -10%, rgba(124,92,255,.35), transparent 55%),
+        radial-gradient(900px 600px at 90% 10%, rgba(6,182,212,.22), transparent 55%),
+        radial-gradient(900px 600px at 40% 105%, rgba(34,197,94,.18), transparent 55%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      letter-spacing: .1px;
+    }
+
+    a{ color: inherit; text-decoration: none; }
+    .container{ width: min(var(--container), calc(100% - 40px)); margin: 0 auto; }
+    .section{ padding: 64px 0; }
+    .section.tight{ padding: 44px 0; }
+
+    /* Header */
+    header{
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(10px);
+      background: rgba(11,15,25,.55);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav{
+      display:flex;
+      align-items:center;
+      justify-content: space-between;
+      padding: 14px 0;
+      gap: 12px;
+    }
+    .logo{
+      display:flex;
+      align-items:center;
+      gap: 10px;
+      font-weight: 700;
+      letter-spacing: .2px;
+      white-space: nowrap;
+    }
+    .badge{
+      font-size: 12px;
+      padding: 6px 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--muted);
+      background: rgba(255,255,255,.03);
+    }
+    .nav-actions{ display:flex; gap: 10px; align-items: center; }
+
+    /* Buttons */
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap: 10px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform .08s ease, box-shadow .15s ease, background .15s ease, border-color .15s ease;
+      user-select: none;
+      white-space: nowrap;
+    }
+    .btn:active{ transform: translateY(1px); }
+    .btn-primary{
+      background: linear-gradient(135deg, var(--brand) 0%, rgba(124,92,255,.75) 55%, rgba(6,182,212,.55) 100%);
+      box-shadow: 0 18px 45px rgba(124,92,255,.18);
+    }
+    .btn-primary:hover{ box-shadow: 0 20px 52px rgba(124,92,255,.26); }
+    .btn-ghost{
+      background: rgba(255,255,255,.04);
+      border-color: var(--line);
+      color: var(--text);
+    }
+    .btn-ghost:hover{ background: rgba(255,255,255,.06); }
+
+    .btn-lg{ padding: 16px 20px; border-radius: 14px; font-size: 15px; }
+    .btn-wide{ width: 100%; }
+
+    /* Hero */
+    .hero{ padding: 56px 0 20px; }
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+    @media (min-width: 920px){
+      .hero-grid{ grid-template-columns: 1.15fr .85fr; gap: 36px; align-items: center; }
+      .hero{ padding: 72px 0 26px; }
+    }
+
+    .kicker{
+      display:flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items:center;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .pill{
+      padding: 7px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    h1{
+      font-size: clamp(30px, 4.2vw, 48px);
+      line-height: 1.1;
+      letter-spacing: -0.6px;
+      margin: 10px 0 14px;
+    }
+    .subheadline{
+      font-size: clamp(16px, 1.55vw, 19px);
+      color: var(--muted);
+      margin: 0 0 20px;
+      max-width: 60ch;
+    }
+
+    .hero-card{
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .hero-card-inner{ padding: 18px; }
+    .hero-card h3{ margin: 2px 0 8px; font-size: 16px; }
+    .hero-card p{ margin: 0 0 14px; color: var(--muted); font-size: 14px; }
+    .price-row{
+      display:flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 0 10px;
+      border-top: 1px solid var(--line);
+      margin-top: 10px;
+    }
+    .price{ font-weight: 800; font-size: 22px; letter-spacing: -0.4px; }
+    .price small{ font-weight: 700; color: var(--muted); font-size: 12px; margin-left: 6px; }
+    .trust{
+      display:flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+      color: var(--muted-2);
+      font-size: 12px;
+    }
+    .trust span{
+      display:inline-flex;
+      gap: 8px;
+      align-items:center;
+      padding: 7px 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255,255,255,.03);
+    }
+
+    /* Video placeholder */
+    .video-box{
+      border: 1px dashed rgba(234,240,255,.25);
+      background: rgba(255,255,255,.03);
+      border-radius: 16px;
+      aspect-ratio: 16 / 9;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      padding: 18px;
+      color: var(--muted);
+    }
+    .video-box strong{ color: var(--text); display:block; margin-bottom: 6px; }
+    .video-box p{ margin: 0; font-size: 14px; }
+
+    /* Typography blocks */
+    .lead{
+      font-size: 16px;
+      color: var(--muted);
+      margin: 0 0 18px;
+      max-width: 70ch;
+    }
+    .mono-block{
+      border-left: 3px solid rgba(124,92,255,.65);
+      padding-left: 14px;
+      margin: 18px 0;
+      color: var(--text);
+    }
+    .mono-block p{ margin: 8px 0; }
+    .mono-block .muted{ color: var(--muted); }
+
+    /* Cards grid */
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 760px){
+      .grid{ grid-template-columns: repeat(3, 1fr); gap: 16px; }
+      .grid.two{ grid-template-columns: repeat(2, 1fr); }
+    }
+    .card{
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+    .card h3{ margin: 4px 0 8px; font-size: 16px; }
+    .card p{ margin: 0; color: var(--muted); font-size: 14px; }
+    .card .tag{
+      display:inline-flex;
+      align-items:center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      border-radius: 999px;
+      padding: 6px 10px;
+      margin-bottom: 10px;
+    }
+
+    /* Lists */
+    ul.clean{ margin: 0; padding-left: 18px; color: var(--muted); }
+    ul.clean li{ margin: 10px 0; }
+    .list-strong li strong{ color: var(--text); }
+
+    /* Section headings */
+    .section-title{ font-size: 24px; margin: 0 0 10px; letter-spacing: -0.3px; }
+    .section-sub{ margin: 0 0 18px; color: var(--muted); max-width: 75ch; }
+
+    /* Split blocks */
+    .split{ display:grid; grid-template-columns: 1fr; gap: 14px; align-items:start; }
+    @media (min-width: 920px){ .split{ grid-template-columns: 1fr 1fr; gap: 18px; } }
+
+    /* CTA band */
+    .cta-band{
+      border: 1px solid rgba(124,92,255,.25);
+      background: linear-gradient(180deg, rgba(124,92,255,.12), rgba(255,255,255,.03));
+      border-radius: calc(var(--radius) + 6px);
+      padding: 22px;
+      box-shadow: 0 18px 55px rgba(0,0,0,.35);
+    }
+    .cta-band h2{ margin: 0 0 8px; font-size: 22px; }
+    .cta-band p{ margin: 0 0 14px; color: var(--muted); }
+    .cta-meta{ display:flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; color: var(--muted-2); font-size: 12px; }
+    .cta-meta span{ padding: 7px 10px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255,255,255,.03); }
+
+    /* FAQ */
+    details{ border: 1px solid var(--line); background: rgba(255,255,255,.03); border-radius: 14px; padding: 14px 14px; }
+    details + details{ margin-top: 10px; }
+    summary{ cursor: pointer; font-weight: 700; color: var(--text); list-style: none; }
+    summary::-webkit-details-marker{ display:none; }
+    details p{ margin: 10px 0 0; color: var(--muted); font-size: 14px; }
+
+    /* Footer */
+    footer{ border-top: 1px solid var(--line); padding: 26px 0 40px; color: var(--muted-2); font-size: 12px; }
+    .footer-grid{ display:grid; grid-template-columns: 1fr; gap: 12px; align-items: start; }
+    @media (min-width: 760px){ .footer-grid{ grid-template-columns: 1.2fr .8fr; } }
+
+    /* Small utilities */
+    .muted{ color: var(--muted); }
+    .muted-2{ color: var(--muted-2); }
+    .hr{ height: 1px; background: var(--line); margin: 18px 0; }
+    .anchor{ scroll-margin-top: 90px; }
+  </style>
+</head>
+
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container">
+      <div class="nav">
+        <div class="logo" aria-label="Como Lucrar com IA na Prática — Guia de Execução">
+          <span style="width:10px;height:10px;border-radius:999px;background:var(--brand);display:inline-block;"></span>
+          <span>Como Lucrar com IA na Prática</span>
+          <span class="badge">Guia de Execução</span>
+        </div>
+
+        <div class="nav-actions">
+          <a class="btn btn-ghost" href="#faq">FAQ</a>
+          <a class="btn btn-primary" href="https://pay.kiwify.com.br/n60lijX" target="_blank" rel="noopener noreferrer">QUERO ACESSO IMEDIATO POR R$19,90</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="kicker">
+              <span class="pill">E-book digital (PDF)</span>
+              <span class="pill">Iniciantes</span>
+              <span class="pill">Plano 30-60-90 dias</span>
+              <span class="pill">Foco em execução</span>
+            </div>
+
+            <h1>Como transformar Inteligência Artificial em renda real mesmo começando do zero</h1>
+
+            <p class="subheadline">
+              Guia prático com plano 90 dias, modelos de negócio e ferramentas explicadas para iniciantes.
+            </p>
+
+            <div class="trust" aria-label="Sinais de confiança">
+              <span>Conteúdo direto ao ponto</span>
+              <span>Sem hype</span>
+              <span>Passo a passo aplicável</span>
+            </div>
+
+            <div class="hr"></div>
+
+            <p class="lead">
+              Você não precisa ser programador.<br />
+              Você precisa saber aplicar IA em problemas reais.
+            </p>
+
+            <p class="lead">
+              Este é um guia de execução para iniciantes que querem transformar inteligência artificial em renda com método e clareza.
+              Nada de teoria difícil. Nada de promessa mágica. Só execução.
+            </p>
+
+            <div style="display:flex; gap:12px; flex-wrap: wrap;">
+              <a class="btn btn-primary btn-lg" href="https://pay.kiwify.com.br/n60lijX" target="_blank" rel="noopener noreferrer">QUERO ACESSO IMEDIATO POR R$19,90</a>
+              <a class="btn btn-ghost btn-lg" href="#o-que-voce-vai-aprender">Ver o que você vai aprender</a>
+            </div>
+
+            <p class="muted-2" style="margin-top:12px; font-size:12px;">
+              Compra digital. Acesso imediato ao material após confirmação de pagamento (dependendo da plataforma de checkout).
+            </p>
+          </div>
+
+          <aside class="hero-card" aria-label="Resumo da oferta">
+            <div class="hero-card-inner">
+              <h3>Resumo rápido</h3>
+              <p>
+                Um guia para sair do “eu vi sobre IA” e ir para “eu apliquei e tenho um plano”.
+              </p>
+
+              <div class="video-box" aria-label="Seção de vídeo (placeholder)">
+                <div>
+                  <strong>Vídeo de apresentação (placeholder)</strong>
+                  <p>Insira aqui seu vídeo (YouTube/Vimeo) ou uma prévia do material.</p>
+                </div>
+              </div>
+
+              <div class="price-row" id="comprar">
+                <div>
+                  <div class="price">R$19,90 <small>pagamento único</small></div>
+                  <div class="muted-2" style="font-size:12px;">Produto digital</div>
+                </div>
+              </div>
+
+              <a class="btn btn-primary btn-lg btn-wide" href="https://pay.kiwify.com.br/n60lijX" target="_blank" rel="noopener noreferrer">QUERO ACESSO IMEDIATO POR R$19,90</a>
+
+              <div class="cta-meta" aria-label="Detalhes do acesso">
+                <span>PDF + checklists</span>
+                <span>Exercícios práticos</span>
+                <span>Bônus em áudio</span>
+              </div>
+
+              <div class="hr"></div>
+
+              <p class="muted-2" style="margin:0; font-size:12px;">
+                Observação: este arquivo é a landing page. Conecte o botão acima ao seu checkout (Hotmart, Eduzz, Kiwify, Stripe etc.).
+              </p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main sales copy -->
+    <section class="section tight anchor" id="o-que-voce-vai-aprender">
+      <div class="container">
+        <h2 class="section-title">O que você vai aprender (sem enrolação)</h2>
+        <p class="section-sub">
+          O foco é te dar clareza para escolher um caminho, evitar erros comuns e executar com constância — mesmo com pouco tempo.
+        </p>
+
+        <div class="mono-block" aria-label="Cópia principal">
+          <p><strong>Você vai aprender:</strong></p>
+          <p class="muted">• 7 modelos reais de negócio com IA</p>
+          <p class="muted">• Como escolher um nicho que vale dinheiro</p>
+          <p class="muted">• Ferramentas essenciais explicadas de forma simples</p>
+          <p class="muted">• Plano de ação 30-60-90 dias</p>
+          <p class="muted">• Casos reais</p>
+          <p class="muted">• Erros comuns de iniciantes</p>
+          <p class="muted">• Rotina para quem tem pouco tempo</p>
+        </div>
+
+        <div class="grid" style="margin-top:16px;">
+          <div class="card">
+            <div class="tag">Clareza</div>
+            <h3>Escolha um caminho viável</h3>
+            <p>Você sai da “lista infinita de ideias” para um plano executável com prioridades.</p>
+          </div>
+          <div class="card">
+            <div class="tag">Execução</div>
+            <h3>Plano 30-60-90 dias</h3>
+            <p>Ritmo realista para construir, testar e melhorar sem precisar virar sua vida do avesso.</p>
+          </div>
+          <div class="card">
+            <div class="tag">Aplicação</div>
+            <h3>IA aplicada a problemas reais</h3>
+            <p>O foco não é “entender tudo”, e sim usar o suficiente para entregar valor e cobrar por isso.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Benefits list -->
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">Benefícios (o que muda na prática)</h2>
+        <p class="section-sub">Feito para quem quer começar com consistência, sem promessas irreais.</p>
+
+        <div class="split">
+          <div class="card">
+            <h3>Você ganha</h3>
+            <ul class="clean list-strong">
+              <li><strong>Direção:</strong> o que fazer primeiro e por quê.</li>
+              <li><strong>Modelos de negócio:</strong> opções reais para iniciantes.</li>
+              <li><strong>Tradução do “tecnês”:</strong> ferramentas explicadas de forma simples.</li>
+              <li><strong>Rotina possível:</strong> um jeito de executar mesmo com pouco tempo.</li>
+              <li><strong>Menos tentativa e erro:</strong> aprendendo com erros comuns (antes de cair neles).</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>Você evita</h3>
+            <ul class="clean list-strong">
+              <li><strong>Paralisia:</strong> consumir conteúdo sem aplicar.</li>
+              <li><strong>Hype:</strong> depender de “tendências” sem fundamento.</li>
+              <li><strong>Ferramentas desnecessárias:</strong> pagar por tudo sem precisar.</li>
+              <li><strong>Expectativas irreais:</strong> confundir aprendizado com “renda garantida”.</li>
+              <li><strong>Começar grande demais:</strong> projetos complexos antes da base.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- What customer receives -->
+    <section class="section tight anchor" id="conteudo">
+      <div class="container">
+        <h2 class="section-title">O que você recebe</h2>
+        <p class="section-sub">Entrega digital para você aplicar imediatamente.</p>
+
+        <div class="grid two">
+          <div class="card">
+            <h3>• e-book completo em PDF</h3>
+            <p>Leitura objetiva, com linguagem acessível para quem está começando.</p>
+          </div>
+          <div class="card">
+            <h3>• checklists de execução</h3>
+            <p>Para transformar ideias em tarefas, com passos claros e verificáveis.</p>
+          </div>
+          <div class="card">
+            <h3>• exercícios práticos</h3>
+            <p>Atividades para você sair do “entendi” e ir para “fiz”.</p>
+          </div>
+          <div class="card">
+            <h3>Formato</h3>
+            <p>Produto 100% digital (PDF + materiais). Você pode acessar no celular, tablet ou computador.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Who this is for / who this is not for -->
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">Para quem é / Para quem não é</h2>
+        <p class="section-sub">Transparência para você comprar com segurança.</p>
+
+        <div class="split">
+          <div class="card">
+            <h3>Este guia é para você se...</h3>
+            <ul class="clean list-strong">
+              <li><strong>Está começando do zero</strong> e quer um caminho prático.</li>
+              <li><strong>Quer renda como consequência</strong> de entregar valor com IA.</li>
+              <li><strong>Prefere clareza e execução</strong> a “teoria infinita”.</li>
+              <li><strong>Tem pouco tempo</strong> e precisa de um plano realista.</li>
+              <li><strong>Quer evitar erros comuns</strong> e evoluir passo a passo.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>Este guia não é para você se...</h3>
+            <ul class="clean list-strong">
+              <li><strong>Busca dinheiro fácil</strong> ou promessas garantidas.</li>
+              <li><strong>Não pretende executar</strong> e quer só “consumir conteúdo”.</li>
+              <li><strong>Quer um curso avançado</strong> de programação ou IA técnica.</li>
+              <li><strong>Espera resultados sem teste</strong>, ajuste e consistência.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bonus section -->
+    <section class="section tight anchor" id="bonus">
+      <div class="container">
+        <h2 class="section-title">Bônus</h2>
+        <p class="section-sub">Para facilitar revisão e repetição do conteúdo.</p>
+
+        <div class="cta-band">
+          <h2>Podcast narrado para revisar o conteúdo ouvindo</h2>
+          <p>
+            O áudio foi pensado para você revisar conceitos enquanto caminha, dirige ou faz tarefas.
+            <strong>O podcast é complemento, não substitui o material.</strong>
+          </p>
+
+          <div class="cta-meta">
+            <span>Revisão rápida</span>
+            <span>Complemento ao PDF</span>
+            <span>Foco em fixação</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Educational disclaimer -->
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">Aviso importante (educacional)</h2>
+        <p class="section-sub">
+          Este material é educativo e voltado para execução. Ele ajuda você a estruturar e aplicar — mas não substitui esforço, testes e consistência.
+        </p>
+
+        <div class="card" aria-label="Disclaimer">
+          <ul class="clean">
+            <li><strong>Material educativo.</strong></li>
+            <li><strong>Resultados variam conforme execução.</strong></li>
+            <li><strong>Sem promessa de dinheiro fácil.</strong></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA button with price -->
+    <section class="section tight anchor" id="checkout">
+      <div class="container">
+        <div class="cta-band">
+          <h2>Comece com um plano simples — e execute por 90 dias</h2>
+          <p>
+            Se você quer um guia direto, para iniciantes, com foco em aplicação e rotina realista, este material foi feito para você.
+          </p>
+
+          <div class="split" style="margin-top:14px;">
+            <div class="card" style="background: rgba(255,255,255,.03);">
+              <h3 style="margin-top:0;">Você terá acesso a:</h3>
+              <ul class="clean">
+                <li>PDF completo</li>
+                <li>Checklists de execução</li>
+                <li>Exercícios práticos</li>
+                <li>Bônus em áudio (podcast narrado)</li>
+              </ul>
+              <p class="muted-2" style="margin-top:12px; font-size:12px;">
+                Observação: o áudio é bônus complementar e não substitui o PDF.
+              </p>
+            </div>
+
+            <div class="card" style="background: rgba(124,92,255,.08); border-color: rgba(124,92,255,.22);">
+              <h3 style="margin-top:0;">Oferta</h3>
+              <p class="muted" style="margin:6px 0 2px;">Pagamento único</p>
+              <div class="price" style="font-size:30px;">R$19,90</div>
+              <p class="muted" style="margin-top:8px;">Acesso imediato ao material digital.</p>
+
+              <a class="btn btn-primary btn-lg btn-wide" href="https://pay.kiwify.com.br/n60lijX" target="_blank" rel="noopener noreferrer">QUERO ACESSO IMEDIATO POR R$19,90</a>
+
+              <div class="cta-meta">
+                <span>Iniciante-friendly</span>
+                <span>Foco em execução</span>
+                <span>Plano 30-60-90</span>
+              </div>
+            </div>
+          </div>
+
+          <p class="muted-2" style="margin:14px 0 0; font-size:12px;">
+            Dica: substitua o link do botão pelo seu link do checkout (ex.: https://seu-checkout.com/ebook-ia).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ section -->
+    <section class="section anchor" id="faq">
+      <div class="container">
+        <h2 class="section-title">Perguntas frequentes</h2>
+        <p class="section-sub">Respostas diretas para você decidir com clareza.</p>
+
+        <details>
+          <summary>1. Preciso saber programar?</summary>
+          <p>Não. O conteúdo é para iniciantes.</p>
+        </details>
+
+        <details>
+          <summary>2. Preciso pagar ferramentas?</summary>
+          <p>Existem alternativas gratuitas.</p>
+        </details>
+
+        <details>
+          <summary>3. Quanto tempo por dia preciso?</summary>
+          <p>É possível começar com pouco tempo.</p>
+        </details>
+
+        <details>
+          <summary>4. O podcast substitui o PDF?</summary>
+          <p>Não. É bônus complementar.</p>
+        </details>
+
+        <details>
+          <summary>5. Isso garante renda?</summary>
+          <p>Não. Resultados variam conforme execução.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="logo" style="margin-bottom:10px;">
+            <span style="width:10px;height:10px;border-radius:999px;background:var(--brand);display:inline-block;"></span>
+            <span>Como Lucrar com IA na Prática</span>
+            <span class="badge">Guia de Execução</span>
+          </div>
+          <p style="margin:0; max-width: 85ch;">
+            Este é um material educativo. Não há promessa de resultados. O desempenho depende de fatores como consistência,
+            mercado, habilidade de execução e qualidade da entrega.
+          </p>
+          <p class="muted-2" style="margin:10px 0 0;">
+            © <span id="year"></span> — Todos os direitos reservados.
+          </p>
+        </div>
+
+        <div>
+          <p style="margin:0 0 10px;"><strong>Links</strong></p>
+          <p class="muted-2" style="margin:0;">
+            <a href="#comprar">Comprar</a> ·
+            <a href="#conteudo">O que você recebe</a> ·
+            <a href="#bonus">Bônus</a> ·
+            <a href="#faq">FAQ</a>
+          </p>
+
+          <div class="hr"></div>
+
+          <p class="muted-2" style="margin:0;">
+            Suporte/contato: <span class="muted">(adicione seu e-mail aqui)</span><br/>
+            Política de reembolso: <span class="muted">(adicione aqui conforme seu checkout)</span>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+  </footer>
+</body>
+</html>
